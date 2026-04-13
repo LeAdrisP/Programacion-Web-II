@@ -1,0 +1,99 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<!-- BARRA SUPERIOR -->
+<mat-toolbar color="primary">
+  Gestor de actividades académicas
+</mat-toolbar>
+
+<main class="contenedor">
+
+  <!-- FORMULARIO -->
+  <mat-card>
+    <h2>Agregar actividad</h2>
+
+    <mat-form-field>
+      <input matInput placeholder="Nombre" [(ngModel)]="nuevaActividad.nombre">
+    </mat-form-field>
+
+    <mat-form-field>
+      <input matInput placeholder="Materia" [(ngModel)]="nuevaActividad.materia">
+    </mat-form-field>
+
+    <mat-form-field>
+      <input matInput type="date" [(ngModel)]="nuevaActividad.fecha">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-select placeholder="Prioridad" [(ngModel)]="nuevaActividad.prioridad">
+        <mat-option value="alta">Alta</mat-option>
+        <mat-option value="media">Media</mat-option>
+        <mat-option value="baja">Baja</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="agregarActividad()">
+      Agregar
+    </button>
+  </mat-card>
+
+  <!-- RESUMEN -->
+  <mat-card>
+    <h2>Resumen</h2>
+    <p>Total: {{ total() }}</p>
+    <p>Pendientes: {{ pendientes() }}</p>
+    <p>Completadas: {{ completadas() }}</p>
+  </mat-card>
+
+  <!-- FILTROS -->
+  <mat-card>
+    <button mat-button (click)="filtro.set('todas')">Todas</button>
+    <button mat-button (click)="filtro.set('pendientes')">Pendientes</button>
+    <button mat-button (click)="filtro.set('completadas')">Completadas</button>
+  </mat-card>
+
+  <!-- LISTA -->
+  <mat-card>
+    <h2>Actividades</h2>
+
+    @for (actividad of actividadesFiltradas(); track $index) {
+      <div class="actividad" [ngClass]="actividad.prioridad">
+
+        <mat-checkbox
+          [checked]="actividad.estado"
+          (change)="toggleEstado($index)">
+        </mat-checkbox>
+
+        <div>
+          <strong>{{ actividad.nombre }}</strong>
+          <p>{{ actividad.materia }}</p>
+          <p>{{ actividad.fecha }}</p>
+          <p>Prioridad: {{ actividad.prioridad }}</p>
+        </div>
+
+        <button mat-button color="warn" (click)="eliminar($index)">
+          Eliminar
+        </button>
+
+      </div>
+    }
+
+  </mat-card>
+
+</main>
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<router-outlet />

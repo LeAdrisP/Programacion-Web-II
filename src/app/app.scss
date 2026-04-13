@@ -1,0 +1,33 @@
+.contenedor {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* 🔹 Tarjetas */
+mat-card {
+  padding: 15px;
+}
+
+/* 🔹 Actividad */
+.actividad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* 🔹 COLORES POR PRIORIDAD (PUEDES CAMBIARLOS) */
+.alta {
+  background-color: #ffcccc;
+}
+
+.media {
+  background-color: #fff3cd;
+}
+
+.baja {
+  background-color: #d4edda;
+}
